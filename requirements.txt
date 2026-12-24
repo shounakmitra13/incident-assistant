@@ -1,3 +1,7 @@
 google-genai
 qdrant-client
 python-dotenvlanggraph
+fastapi
+uvicorn
+streamlit
+requests

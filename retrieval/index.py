@@ -50,6 +50,9 @@ def incident_text(i):
 
 def build_index(client):
     incidents = json.loads(DATA.read_text(encoding="utf-8"))
+    approved = Path("data/approved.json")
+    if approved.exists():
+        incidents += json.loads(approved.read_text(encoding="utf-8"))
     vectors = embed([incident_text(i) for i in incidents], "RETRIEVAL_DOCUMENT")
     if client.collection_exists(COLLECTION):
         client.delete_collection(COLLECTION)
@@ -63,7 +66,6 @@ def build_index(client):
     ]
     client.upsert(COLLECTION, points)
     return len(points)
-
 
 def search(client, query, k=3):
     vector = embed([query], "RETRIEVAL_QUERY")[0]
