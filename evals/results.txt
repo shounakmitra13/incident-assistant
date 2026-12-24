@@ -1,0 +1,19 @@
+﻿Using embedding model: models/gemini-embedding-001
+In-scope cases: 24   Out-of-scope cases: 8
+Correct incident ranked first: 24/24
+Correct incident in top 3:     24/24
+
+Threshold | correct answers | wrongly refused | wrongly answered (out-of-scope)
+  0.55    |   24/24         |    0/24         |   8/8
+  0.60    |   24/24         |    0/24         |   6/8
+  0.65    |   24/24         |    0/24         |   1/8
+  0.70    |   24/24         |    0/24         |   0/8
+  0.75    |   15/24         |    9/24         |   0/8
+  0.80    |    8/24         |   16/24         |   0/8
+
+Misses (correct incident not ranked first):
+
+Highest out-of-scope scores:
+  0.67  User asks how to change their email address on the settings page
+  0.61  CSS styles not loading on Safari and buttons are misaligned
+  0.61  Unit test test_invoice_total fails: expected 105.0 got 100.0
