@@ -1,7 +1,10 @@
 google-genai
 qdrant-client
-python-dotenvlanggraph
+python-dotenv
+langgraph
 fastapi
 uvicorn
 streamlit
 requests
+pytest
+httpx
