@@ -8,8 +8,7 @@ from google.genai import types
 from langgraph.graph import END, START, StateGraph
 from qdrant_client import QdrantClient
 
-from retrieval.index import gemini, search
-
+from retrieval.index import COLLECTION, build_index, gemini, search
 load_dotenv()
 
 MODEL = os.getenv("GEMINI_MODEL", "gemini-3.6-flash")
@@ -22,8 +21,9 @@ def qdrant():
     global _client
     if _client is None:
         _client = QdrantClient(path="qdrant_data")
+        if not _client.collection_exists(COLLECTION):
+            build_index(_client)
     return _client
-
 
 class State(TypedDict, total=False):
     raw_log: str
